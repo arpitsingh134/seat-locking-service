@@ -178,3 +178,20 @@ Base URL: `http://localhost:8080/api/seats`
   - Confirm logic (success, already booked, auto-create when not found).
   - Seat initialization and summary.
 - Exception tests for `SeatException`.
+
+## Postman Collection
+
+For quick manual testing with Postman, a ready-to-use collection is included:
+
+- File: `SeatLockingService.postman_collection.json` (in the project root).
+
+To use it:
+
+1. Open Postman.
+2. Click **Import**.
+3. Select `SeatLockingService.postman_collection.json` from this repository.
+4. Run the requests in order:
+   - `Setup seats for show 1 (10 seats)`
+   - `Lock seat S1 (show 1, user U1)`
+   - `Confirm seat S1 (show 1)`
+   - `Summary for show 1`

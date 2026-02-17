@@ -1,0 +1,165 @@
+{
+  "info": {
+    "name": "Seat Locking Service",
+    "_postman_id": "00000000-0000-0000-0000-000000000001",
+    "description": "Postman collection for Seat Locking Service (lock, confirm, setup, summary).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Setup seats for show 1 (10 seats)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/seats/1/setup?totalSeats=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "seats", "1", "setup"],
+          "query": [
+            {
+              "key": "totalSeats",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lock seat S1 (show 1, user U1)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/seats/1/lock?seatNumber=S1&userId=U1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "seats", "1", "lock"],
+          "query": [
+            {
+              "key": "seatNumber",
+              "value": "S1"
+            },
+            {
+              "key": "userId",
+              "value": "U1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Confirm seat S1 (show 1)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/seats/1/confirm?seatNumber=S1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "seats", "1", "confirm"],
+          "query": [
+            {
+              "key": "seatNumber",
+              "value": "S1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Summary for show 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/seats/1/summary",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "seats", "1", "summary"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lock seat S2 (show 1, user U2)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/seats/1/lock?seatNumber=S2&userId=U2",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "seats", "1", "lock"],
+          "query": [
+            {
+              "key": "seatNumber",
+              "value": "S2"
+            },
+            {
+              "key": "userId",
+              "value": "U2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Confirm S2 without lock (should error if lock expired / missing)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/seats/1/confirm?seatNumber=S2",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "seats", "1", "confirm"],
+          "query": [
+            {
+              "key": "seatNumber",
+              "value": "S2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lock seat for non-initialized show (should error)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/seats/2/lock?seatNumber=S1&userId=U1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "seats", "2", "lock"],
+          "query": [
+            {
+              "key": "seatNumber",
+              "value": "S1"
+            },
+            {
+              "key": "userId",
+              "value": "U1"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": []
+}
+
