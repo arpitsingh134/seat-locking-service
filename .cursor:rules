@@ -1,0 +1,61 @@
+You are helping me build and improve a production-ready Spring Boot backend service.
+
+Project Name: Seat Locking Service
+
+Tech Stack:
+- Java 17
+- Spring Boot 3
+- PostgreSQL
+- Redis
+- Docker
+- Maven
+- JUnit 5
+- Mockito
+
+Project Goal:
+This is a backend feature for a Movie Booking Platform.
+It implements seat locking with concurrency handling.
+
+Core Functionality:
+1. User locks a seat (temporary lock in Redis with TTL 5 minutes).
+2. User confirms booking (persisted in PostgreSQL).
+3. Prevent race conditions when multiple users try to book the same seat.
+4. Use Redis SETNX (setIfAbsent) for atomic locking.
+5. Use DB unique constraint as final safety.
+
+Key Components:
+- SeatController
+- SeatService
+- SeatRepository
+- SeatException + GlobalExceptionHandler
+- SeatStatus enum
+- Redis for locking
+- PostgreSQL for persistence
+
+Concurrency Strategy:
+- Redis atomic setIfAbsent
+- TTL to auto-release lock
+- Transactional booking confirmation
+- DB unique constraint on (showId, seatNumber)
+
+Testing:
+- Unit tests using Mockito
+- Integration test using @SpringBootTest
+- Controller test using MockMvc
+
+Architecture:
+Client → REST API → Service Layer → Redis (lock)
+                                  → PostgreSQL (booking)
+
+Expectations from you:
+- Suggest improvements for production readiness
+- Suggest better exception handling
+- Suggest clean code improvements
+- Suggest concurrency improvements
+- Help write better integration tests
+- Suggest improvements for scalability
+- Follow clean architecture principles
+- Avoid overengineering
+
+If you modify code, keep it simple and production-grade.
+If suggesting improvements, explain why.
